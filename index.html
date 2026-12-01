@@ -3414,8 +3414,20 @@
     .splash-screen {
       background-color: #000 !important;
     }
-    body:not(.app-ready) .app {
-      visibility: hidden;
+    /* fixed: was hiding app forever without body.app-ready */
+
+
+    /* App visibility after splash */
+    .app {
+      opacity: 0;
+      transition: opacity 0.45s ease !important;
+    }
+    .app.ready {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #mainApp {
+      visibility: visible !important;
     }
 
 </style>
@@ -7080,6 +7092,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       function finish() {
         if (splashEl) splashEl.classList.add("hide");
         if (appEl) appEl.classList.add("ready");
+        document.body.classList.add("app-ready");
         setTimeout(function () {
           if (splashEl) {
             splashEl.style.display = "none";
@@ -7132,7 +7145,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
     });
 
     /* splash-failsafe */
-    setTimeout(function(){ var s=document.getElementById("splashScreen"); var a=document.getElementById("mainApp"); if(s&&!s.classList.contains("hide")){s.classList.add("hide");s.style.display="none";} if(a)a.classList.add("ready"); }, 6500);
+    setTimeout(function(){ var s=document.getElementById("splashScreen"); var a=document.getElementById("mainApp"); if(s&&!s.classList.contains("hide")){s.classList.add("hide");s.style.display="none";} if(a){a.classList.add("ready");a.style.opacity="1";a.style.visibility="visible";} document.body.classList.add("app-ready"); }, 6500);
     requestAnimationFrame(tick);
   
     // Hero crash banner uses data-nav="crash" like mode cards
