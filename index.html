@@ -557,6 +557,104 @@
       margin-bottom: 12px;
       accent-color: var(--pink-neon);
     }
+  
+    /* Crash canvas scene */
+    .crash-stage {
+      position: relative;
+      height: 240px;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 0;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 30, 138, 0.22), rgba(8, 6, 14, 0.96));
+      border: 1px solid var(--panel-border);
+      margin-bottom: 12px;
+    }
+    .crash-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .crash-readout {
+      position: absolute;
+      left: 0; right: 0; top: 18px;
+      z-index: 2;
+      pointer-events: none;
+      text-align: center;
+    }
+    .crash-readout .section-note { color: rgba(255,255,255,0.7); }
+    .crash-mult {
+      font-size: 42px;
+      font-weight: 900;
+      margin: 4px 0;
+      text-shadow: 0 0 24px rgba(255, 42, 133, 0.45);
+      transition: color 0.15s ease;
+    }
+    .crash-mult.crashed { color: var(--danger); text-shadow: 0 0 28px rgba(255, 77, 109, 0.55); }
+    .crash-mult.cashed { color: var(--ok); text-shadow: 0 0 28px rgba(47, 211, 140, 0.45); }
+
+    .history-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      scrollbar-width: none;
+    }
+    .history-strip::-webkit-scrollbar { display: none; }
+    .hist-pill {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-muted);
+    }
+    .hist-pill.high {
+      color: #ff9fd0;
+      border-color: rgba(255, 30, 138, 0.45);
+      background: rgba(255, 30, 138, 0.12);
+    }
+
+    /* Mode cards already have images; ensure clean edges */
+    .hero-card, .mode-card {
+      background-color: #120a1c;
+      background-repeat: no-repeat;
+    }
+    .brand-logo, .brand-logo svg {
+      background: transparent;
+    }
+    .ghost-icon, .ghost-icon svg {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .nav-btn span:first-child {
+      font-size: 14px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    /* Mines / cases / upgrade visual polish */
+    .mines-grid .mine-cell {
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .mine-cell:active:not(:disabled) { transform: scale(0.94); }
+
+    .case-prize-big {
+      font-size: 28px;
+      font-weight: 900;
+      margin-top: 8px;
+      color: #ffd6ec;
+      text-shadow: 0 0 20px rgba(255, 42, 133, 0.4);
+    }
+    .wheel {
+      box-shadow: 0 0 36px rgba(228, 0, 124, 0.35), inset 0 0 20px rgba(0,0,0,0.35);
+    }
+
   </style>
 </head>
 <body>
@@ -881,12 +979,22 @@
 
       if (mode === 'crash') {
         mount.innerHTML = `
-          <div class="card">
-            <div class="crash-stage">
-              <div class="section-note" id="crashStatus">Ожидание раунда</div>
-              <div class="crash-mult" id="crashMult">1.00x</div>
+          <div class="history-strip" id="crashHistory"></div>
+          <div class="card" style="padding:12px">
+            <div class="crash-stage" id="crashStage">
+              <canvas id="crashCanvas"></canvas>
+              <div class="crash-readout">
+                <div class="section-note" id="crashStatus">Ожидание раунда</div>
+                <div class="crash-mult" id="crashMult">1.00x</div>
+              </div>
             </div>
             <input class="bet-input" id="crashBet" type="number" value="50" min="1" />
+            <div class="btn-row" style="margin-bottom:8px">
+              <button class="btn" type="button" data-bet="25">25 ★</button>
+              <button class="btn" type="button" data-bet="50">50 ★</button>
+              <button class="btn" type="button" data-bet="100">100 ★</button>
+              <button class="btn" type="button" data-bet="250">250 ★</button>
+            </div>
             <div class="btn-row">
               <button class="btn btn-primary" style="flex:1" id="crashStartBtn" type="button">Старт / Ставка</button>
               <button class="btn" style="flex:1" id="crashCashoutBtn" type="button" disabled>Забрать</button>
@@ -894,7 +1002,9 @@
             <div class="log-line" id="crashLog"></div>
           </div>
         `;
+        renderCrashHistory();
         bindCrash();
+        initCrashCanvas();
       } else if (mode === 'mines') {
         mount.innerHTML = `
           <div class="card">
@@ -923,7 +1033,7 @@
             <div style="font-weight:800;margin-bottom:6px">Кейсы</div>
             <div class="crash-stage" style="padding:18px">
               <div class="section-note" id="caseFreeStatus">${freeLabel}</div>
-              <div id="casePrize" style="font-size:22px;font-weight:700;margin-top:6px">—</div>
+              <div id="casePrize" class="case-prize-big">—</div>
             </div>
             <div class="btn-row" style="margin-bottom:8px">
               <button class="btn btn-primary" style="flex:1" id="openFreeCaseBtn" type="button" ${freeReady ? '' : 'disabled'}>Бесплатный</button>
@@ -966,15 +1076,189 @@
     }
 
     /* ---------- CRASH ---------- */
+    
+    const crashHistory = [];
+    let crashCanvas = null, crashCtx = null, crashStageEl = null;
+    let crashAnimId = null;
+    let crashProgress = 0;
+    let crashExploding = false;
+    let crashExplT = 0;
+    let explosionPos = { x: 80, y: 120 };
+    let sparks = [];
+    const starsBg = Array.from({ length: 32 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41) % 100) / 100,
+      r: (i % 3 === 0) ? 1.7 : 1.05,
+      a: 0.22 + ((i * 19) % 55) / 100
+    }));
+
     function generateCrashPoint() {
       const r = Math.random();
       return Math.max(1.05, Number((0.99 / Math.max(0.05, 1 - r)).toFixed(2)));
+    }
+
+    function renderCrashHistory() {
+      const el = document.getElementById('crashHistory');
+      if (!el) return;
+      el.innerHTML = crashHistory.slice(0, 12).map(val => {
+        const cls = val >= 2 ? 'hist-pill high' : 'hist-pill';
+        return '<span class="' + cls + '">' + Number(val).toFixed(2) + 'x</span>';
+      }).join('');
+    }
+
+    function getRocketCoords(t, w, h) {
+      const startX = 36;
+      const startY = h - 38;
+      return {
+        x: t > 0 ? startX + (w - 86) * t : startX,
+        y: (t > 0 ? startY - (h - 100) * Math.pow(t, 1.22) : startY) + Math.sin(performance.now() * 0.008) * 2.5,
+        angle: -0.5 - t * 0.24
+      };
+    }
+
+    function drawCrashScene(progress, explProgress) {
+      if (!crashCtx || !crashStageEl) return;
+      const w = crashStageEl.clientWidth;
+      const h = crashStageEl.clientHeight;
+      if (!w || !h) return;
+      crashCtx.clearRect(0, 0, w, h);
+
+      starsBg.forEach(s => {
+        crashCtx.beginPath();
+        crashCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        crashCtx.fillStyle = 'rgba(255,255,255,' + s.a + ')';
+        crashCtx.fill();
+      });
+
+      const t = Math.max(0, Math.min(1, progress));
+      const startX = 36;
+      const startY = h - 38;
+      const coords = getRocketCoords(t, w, h);
+
+      if (t > 0.01) {
+        crashCtx.beginPath();
+        crashCtx.moveTo(startX, startY);
+        crashCtx.quadraticCurveTo(startX + (coords.x - startX) * 0.55, startY - 10, coords.x, coords.y);
+        crashCtx.strokeStyle = explProgress != null ? '#FF4D6D' : '#FF1E8A';
+        crashCtx.lineWidth = 3;
+        crashCtx.lineCap = 'round';
+        crashCtx.stroke();
+      }
+
+      if (explProgress != null) {
+        const inv = 1 - explProgress;
+        sparks.forEach(sp => {
+          crashCtx.save();
+          crashCtx.globalAlpha = inv;
+          crashCtx.beginPath();
+          crashCtx.arc(
+            explosionPos.x + sp.vx * explProgress,
+            explosionPos.y + sp.vy * explProgress + 30 * explProgress * explProgress,
+            sp.size, 0, Math.PI * 2
+          );
+          crashCtx.fillStyle = sp.color;
+          crashCtx.fill();
+          crashCtx.restore();
+        });
+        crashCtx.save();
+        crashCtx.globalAlpha = Math.max(0.15, inv * 0.7);
+        crashCtx.beginPath();
+        crashCtx.arc(explosionPos.x, explosionPos.y, 10 + explProgress * 48, 0, Math.PI * 2);
+        crashCtx.fillStyle = 'rgba(255, 77, 109, 0.4)';
+        crashCtx.fill();
+        crashCtx.restore();
+        return;
+      }
+
+      crashCtx.save();
+      crashCtx.translate(coords.x, coords.y);
+      crashCtx.rotate(coords.angle);
+
+      if (state.crash.running) {
+        const flameLen = 12 + Math.sin(performance.now() * 0.045) * 5;
+        crashCtx.beginPath();
+        crashCtx.moveTo(-14, -4);
+        crashCtx.lineTo(-14 - flameLen, 0);
+        crashCtx.lineTo(-14, 4);
+        crashCtx.closePath();
+        crashCtx.fillStyle = '#F5B942';
+        crashCtx.fill();
+      }
+
+      crashCtx.beginPath();
+      crashCtx.moveTo(18, 0);
+      crashCtx.quadraticCurveTo(4, -10, -14, -8);
+      crashCtx.lineTo(-10, 0);
+      crashCtx.lineTo(-14, 8);
+      crashCtx.quadraticCurveTo(4, 10, 18, 0);
+      crashCtx.closePath();
+      crashCtx.fillStyle = '#f5f5f7';
+      crashCtx.fill();
+
+      crashCtx.beginPath();
+      crashCtx.arc(3, 0, 4, 0, Math.PI * 2);
+      crashCtx.fillStyle = '#FF1E8A';
+      crashCtx.fill();
+      crashCtx.restore();
+    }
+
+    function resizeCrashCanvas() {
+      if (!crashCanvas || !crashStageEl) return;
+      const rect = crashStageEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      crashCanvas.width = rect.width * dpr;
+      crashCanvas.height = rect.height * dpr;
+      crashCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCrashScene(crashProgress, crashExploding ? crashExplT : null);
+    }
+
+    function initCrashCanvas() {
+      crashStageEl = document.getElementById('crashStage');
+      crashCanvas = document.getElementById('crashCanvas');
+      if (!crashCanvas || !crashStageEl) return;
+      crashCtx = crashCanvas.getContext('2d');
+      crashProgress = 0;
+      crashExploding = false;
+      resizeCrashCanvas();
+      drawCrashScene(0, null);
+      window.addEventListener('resize', resizeCrashCanvas);
+    }
+
+    function stopCrashAnim() {
+      if (crashAnimId) {
+        cancelAnimationFrame(crashAnimId);
+        crashAnimId = null;
+      }
+      if (state.crash.timer) {
+        clearInterval(state.crash.timer);
+        state.crash.timer = null;
+      }
+    }
+
+    function spawnExplosion(x, y) {
+      explosionPos = { x, y };
+      sparks = Array.from({ length: 18 }, () => ({
+        vx: (Math.random() - 0.5) * 120,
+        vy: (Math.random() - 0.7) * 100,
+        size: 1.5 + Math.random() * 3.5,
+        color: Math.random() > 0.5 ? '#FF4D6D' : '#F5B942'
+      }));
     }
 
     function bindCrash() {
       const startBtn = document.getElementById('crashStartBtn');
       const cashBtn = document.getElementById('crashCashoutBtn');
       if (!startBtn) return;
+
+      document.querySelectorAll('[data-bet]').forEach(btn => {
+        btn.onclick = () => {
+          if (state.crash.running) return;
+          const v = Number(btn.dataset.bet);
+          const input = document.getElementById('crashBet');
+          if (input) input.value = v;
+        };
+      });
 
       startBtn.onclick = () => {
         if (state.crash.running) return;
@@ -986,6 +1270,7 @@
         state.balance -= bet;
         syncBalances();
 
+        stopCrashAnim();
         state.crash = {
           running: true,
           bet,
@@ -994,21 +1279,31 @@
           timer: null,
           cashed: false
         };
+        crashProgress = 0;
+        crashExploding = false;
 
         const multEl = document.getElementById('crashMult');
         multEl.className = 'crash-mult';
         multEl.textContent = '1.00x';
-        document.getElementById('crashStatus').textContent = 'Раунд идёт';
+        document.getElementById('crashStatus').textContent = 'Полёт...';
         startBtn.disabled = true;
         cashBtn.disabled = false;
         document.getElementById('crashLog').textContent = '';
 
-        state.crash.timer = setInterval(() => {
-          state.crash.mult = Number((state.crash.mult + 0.04).toFixed(2));
+        const startTs = performance.now();
+        const tick = (now) => {
+          if (!state.crash.running) return;
+          const elapsed = (now - startTs) / 1000;
+          // mult grows smoothly
+          state.crash.mult = Number((1 + elapsed * 0.55 + Math.pow(elapsed, 1.35) * 0.12).toFixed(2));
           multEl.textContent = state.crash.mult.toFixed(2) + 'x';
 
+          // map mult to visual progress 0..1 (cap around 4x for path)
+          crashProgress = Math.min(1, (state.crash.mult - 1) / 3.5);
+          drawCrashScene(crashProgress, null);
+
           if (state.crash.mult >= state.crash.point) {
-            clearInterval(state.crash.timer);
+            // explode
             state.crash.running = false;
             cashBtn.disabled = true;
             startBtn.disabled = false;
@@ -1018,8 +1313,33 @@
               document.getElementById('crashLog').textContent = 'Ставка ' + bet + ' ★ сгорела';
               logEvent('Краш: ставка сгорела на ' + state.crash.point.toFixed(2) + 'x');
             }
+            crashHistory.unshift(state.crash.point);
+            if (crashHistory.length > 20) crashHistory.pop();
+            renderCrashHistory();
+
+            const w = crashStageEl ? crashStageEl.clientWidth : 300;
+            const h = crashStageEl ? crashStageEl.clientHeight : 240;
+            const coords = getRocketCoords(crashProgress, w, h);
+            spawnExplosion(coords.x, coords.y);
+            crashExploding = true;
+            crashExplT = 0;
+            const explStart = performance.now();
+            const explTick = (t2) => {
+              crashExplT = Math.min(1, (t2 - explStart) / 900);
+              drawCrashScene(crashProgress, crashExplT);
+              if (crashExplT < 1) {
+                crashAnimId = requestAnimationFrame(explTick);
+              } else {
+                crashExploding = false;
+                drawCrashScene(crashProgress, 1);
+              }
+            };
+            crashAnimId = requestAnimationFrame(explTick);
+            return;
           }
-        }, 90);
+          crashAnimId = requestAnimationFrame(tick);
+        };
+        crashAnimId = requestAnimationFrame(tick);
       };
 
       cashBtn.onclick = () => {
@@ -1029,13 +1349,14 @@
         state.balance += win;
         syncBalances();
         cashBtn.disabled = true;
-        document.getElementById('crashMult').classList.add('cashed');
+        const multEl = document.getElementById('crashMult');
+        multEl.classList.add('cashed');
         document.getElementById('crashLog').textContent = 'Забрано ' + win + ' ★ на ' + state.crash.mult.toFixed(2) + 'x';
         logEvent('Краш: вывод +' + win + ' ★');
+        // let flight continue until natural crash for history, but player already cashed
       };
     }
 
-    /* ---------- MINES ---------- */
     function calcMinesMult(picks, minesCount) {
       let mult = 1;
       for (let i = 0; i < picks; i++) {
