@@ -2974,7 +2974,7 @@
       --gold: #c9a86c !important;
     }
     body {
-      background: #070709 !important;
+      background: #07070b !important;
       color: #f2f2f4 !important;
     }
     .brand-badge img {
@@ -2991,6 +2991,183 @@
     }
     .hero-card {
       border: 1px solid rgba(201, 168, 108, 0.22) !important;
+    }
+
+
+    /* === LYCHEE unified starfield + glass panels === */
+    html, body {
+      background-color: #07070b !important;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 12%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 22% 38%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 41% 18%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 58% 62%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 73% 28%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 86% 72%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 15% 78%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 33% 55%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 67% 88%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 92% 15%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 48% 42%, rgba(255,255,255,0.25), transparent),
+        radial-gradient(1.5px 1.5px at 5% 48%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(ellipse 90% 55% at 50% -8%, rgba(228, 0, 124, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 45% at 100% 20%, rgba(255, 30, 138, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 0% 85%, rgba(228, 0, 124, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #0c0a12 0%, #07070b 55%, #050508 100%) !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+      background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, cover, cover, cover, cover !important;
+    }
+
+    /* Glass panels — see starfield through */
+    .surface, .card, .panel, .list-card, .section-card,
+    .profile-card, .task-card, .top-card, .balance-card,
+    .settings-card, .vip-card, .dev-panel, .log-box,
+    .history-strip, .players-box, .bet-panel, .crash-panel,
+    .mines-panel, .cases-panel, .upgrade-panel, .arena-panel {
+      background: rgba(16, 14, 22, 0.55) !important;
+      backdrop-filter: blur(14px) saturate(1.15) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Generic elevated blocks */
+    [class*="card"]:not(.mode-card):not(.hero-card):not(.brand-badge),
+    [class*="panel"]:not(.splash-),
+    .list-item, .rank-row, .task-row {
+      background-color: rgba(18, 16, 26, 0.5) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+    }
+
+    /* Mode arts MUST stay solid (their bg images) */
+    .mode-card.illustrated,
+    .hero-card {
+      background-color: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Tabbar glass over stars */
+    .tabbar {
+      background: rgba(10, 8, 16, 0.72) !important;
+      backdrop-filter: blur(18px) saturate(1.2) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Topbar transparent */
+    .topbar {
+      background: transparent !important;
+    }
+
+    /* Auxiliary icons — no opaque square pads */
+    .tabbar .tab,
+    .tabbar button,
+    .icon-btn,
+    .chip,
+    .badge:not(.brand-badge),
+    .status-dot,
+    .nav-icon,
+    .action-icon,
+    .list-icon,
+    .empty-slot {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .tabbar .tab.active {
+      background: rgba(228, 0, 124, 0.18) !important;
+    }
+    .tabbar .tab img,
+    .tabbar .tab svg,
+    .icon-btn img,
+    .icon-btn svg {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+
+    /* Section headers transparent */
+    .section-head, .section-title-row {
+      background: transparent !important;
+    }
+
+    /* Views fill over fixed stars */
+    .view, .app, #mainApp {
+      background: transparent !important;
+    }
+
+    /* Modals stay readable */
+    .modal, .modal-sheet, .modal-content {
+      background: rgba(14, 12, 20, 0.92) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+    }
+
+
+    /* === LYCHEE final visual polish === */
+    html, body {
+      background-color: #070709 !important;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 12%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 22% 38%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 41% 18%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 58% 62%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 73% 28%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 86% 72%, rgba(255,255,255,0.32), transparent),
+        radial-gradient(1.5px 1.5px at 15% 78%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 33% 55%, rgba(255,255,255,0.28), transparent),
+        radial-gradient(1.5px 1.5px at 67% 88%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 92% 15%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 48% 42%, rgba(255,255,255,0.22), transparent),
+        radial-gradient(1.5px 1.5px at 5% 48%, rgba(255,255,255,0.28), transparent),
+        radial-gradient(ellipse 95% 55% at 50% -10%, rgba(228, 0, 124, 0.30) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 100% 18%, rgba(255, 30, 138, 0.14) 0%, transparent 52%),
+        radial-gradient(ellipse 60% 40% at 0% 88%, rgba(228, 0, 124, 0.12) 0%, transparent 48%),
+        linear-gradient(180deg, #0c0a12 0%, #070709 52%, #050508 100%) !important;
+      background-attachment: fixed !important;
+    }
+    .app, #mainApp, .view, .topbar, .section-head {
+      background: transparent !important;
+    }
+    .tabbar {
+      background: rgba(8, 6, 14, 0.78) !important;
+      backdrop-filter: blur(18px) saturate(1.15) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.15) !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    .tabbar .tab {
+      background: transparent !important;
+    }
+    .tabbar .tab.active {
+      background: rgba(228, 0, 124, 0.18) !important;
+    }
+    /* Glass panels */
+    .vip-summary-card, .profile-block, .list-card, .task-card,
+    .settings-card, .dev-panel, .log-box, .history-strip {
+      background: rgba(16, 14, 22, 0.55) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    /* Mode arts untouched */
+    .mode-card.illustrated, .hero-card {
+      background-color: transparent !important;
+      backdrop-filter: none !important;
+    }
+    .brand-badge {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background: #000 !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+    }
+    .brand-badge img {
+      width: 30px !important;
+      height: 30px !important;
+      object-fit: contain !important;
+      display: block !important;
     }
 
 </style>
@@ -3453,7 +3630,7 @@
         <div class="vip-summary-card" id="openVipClubBtn">
           <div class="vip-summary-top">
             <div style="display:flex;align-items:center;gap:11px;">
-              <div id="vipSummaryFace" style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:22px;">🙂</div>
+              <div id="vipSummaryFace" style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:22px;"><span style="font-size:14px;font-weight:900;color:#ff2a85;">VIP</span></div>
               <div>
                 <div style="font-size:15px;font-weight:900;">VIP Клуб</div>
                 <div style="font-size:12px;color:var(--text-muted);" id="vipSummaryTierName">Новичок</div>
@@ -3552,7 +3729,7 @@
           </div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="action-btn" style="padding:12px;" id="inviteFriendBtn">🔗 Пригласить друга</button>
-            <button type="button" class="back-btn" style="border-radius:16px;padding:0 14px;" id="copyRefLinkBtn" aria-label="Копировать">📋</button>
+            <button type="button" class="back-btn" id="copyRefLinkBtn" aria-label="Копировать" style="border-radius:16px;min-width:48px;height:48px;padding:0;display:grid;place-items:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:14px;font-weight:800;">⧉</button>
           </div>
           <div class="section-meta" id="refCopyStatus" style="text-align:center;"></div>
         </div>
@@ -3593,7 +3770,7 @@
             <div style="font-size:20px;font-weight:900;" id="vipDetailTitle">Новичок</div>
             <div style="font-size:12px;color:var(--text-muted);" id="vipDetailLevelLine">Уровень 1 из 5</div>
           </div>
-          <div id="vipDetailFace" style="width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:28px;">🙂</div>
+          <div id="vipDetailFace" style="width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,0.08);display:grid;place-items:center;font-size:28px;"><span style="font-size:14px;font-weight:900;color:#ff2a85;">VIP</span></div>
         </div>
         <div class="section-meta" style="color:var(--text);">
           Оборот за всё время: <b id="vipTurnoverVal">0</b> ★ • До уровня «Игрок»: <b id="vipNextLeftVal">1 000</b> ★
@@ -3857,11 +4034,11 @@
     }
 
     const VIP_LEVELS = [
-      { level: 1, name: "Новичок", minTurnover: 0, rakeback: 3, cashback: 3, face: "🙂" },
-      { level: 2, name: "Игрок", minTurnover: 1000, rakeback: 5, cashback: 5, face: "😎" },
+      { level: 1, name: "Новичок", minTurnover: 0, rakeback: 3, cashback: 3, face: "●" },
+      { level: 2, name: "Игрок", minTurnover: 1000, rakeback: 5, cashback: 5, face: "◆" },
       { level: 3, name: "Хардкор", minTurnover: 10000, rakeback: 8, cashback: 7, face: "😈" },
       { level: 4, name: "Демон", minTurnover: 50000, rakeback: 10, cashback: 7.5, face: "👹" },
-      { level: 5, name: "Легенда", minTurnover: 200000, rakeback: 15, cashback: 8, face: "👑" }
+      { level: 5, name: "Легенда", minTurnover: 200000, rakeback: 15, cashback: 8, face: "♛" }
     ];
 
     const TG_GIFTS = [
