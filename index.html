@@ -3548,6 +3548,152 @@
       z-index: 2 !important;
     }
 
+
+    /* === LYCHEE games controls v5 (ref-aligned) === */
+    .game-controls, .bet-panel, .crash-controls, .mines-controls,
+    .cases-controls, .upgrade-controls, .arena-controls {
+      background: rgba(14, 12, 20, 0.78) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 16px !important;
+      padding: 12px !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+    }
+
+    .preset-row, .bet-presets, .mines-count-row, .row-presets {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      margin: 0 0 10px !important;
+    }
+    .preset-row::-webkit-scrollbar { display: none !important; }
+
+    .preset-btn, [data-bet], [data-mines], [data-dev-set], .mines-count {
+      flex: 0 0 auto !important;
+      min-width: 68px !important;
+      height: 40px !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      background: rgba(255,255,255,0.06) !important;
+      color: #f5f5f7 !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      white-space: nowrap !important;
+      padding: 0 12px !important;
+    }
+    .preset-btn.active, [data-bet].active, [data-mines].active, .mines-count.active {
+      background: linear-gradient(135deg, rgba(228,0,124,0.85), rgba(255,30,138,0.75)) !important;
+      border-color: transparent !important;
+      color: #fff !important;
+      box-shadow: 0 4px 16px rgba(228,0,124,0.25) !important;
+    }
+
+    .action-btn, .primary-action, #crashActionBtn, #minesStartBtn, #minesCashoutBtn,
+    #openCaseBtn, #upgradeRunBtn, .open-case-btn {
+      min-height: 48px !important;
+      border-radius: 14px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em !important;
+      border: none !important;
+      background: linear-gradient(135deg, #e4007c, #ff1e8a) !important;
+      color: #fff !important;
+      box-shadow: 0 6px 20px rgba(228,0,124,0.28) !important;
+    }
+    .action-btn:disabled, .open-case-btn:disabled, #crashActionBtn:disabled {
+      opacity: 0.45 !important;
+      box-shadow: none !important;
+    }
+    .action-btn.stop, .cashout-btn {
+      background: linear-gradient(135deg, #18b86b, #12a05c) !important;
+      box-shadow: 0 6px 20px rgba(24,184,107,0.25) !important;
+    }
+
+    /* Crash */
+    .crash-stage {
+      border-radius: 16px !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      min-height: 220px !important;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(228,0,124,0.14), transparent 60%),
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.25), transparent),
+        #0d0d13 !important;
+    }
+    #crashMult, .crash-mult {
+      font-size: clamp(36px, 10vw, 48px) !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.03em !important;
+    }
+    #crashMult.crashed, .mult.crashed { color: #e53955 !important; }
+    #crashMult.cashed, .mult.cashed { color: #18b86b !important; }
+
+    /* Mines 5x5 */
+    .mines-grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, 1fr) !important;
+      gap: 8px !important;
+      margin: 12px 0 !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    .mine-tile, .mines-grid .cell {
+      aspect-ratio: 1 / 1 !important;
+      border-radius: 12px !important;
+      background: rgba(25,25,34,0.95) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 18px !important;
+    }
+    .mine-tile.safe, .cell.safe {
+      background: rgba(24,184,107,0.22) !important;
+      border-color: #18b86b !important;
+    }
+    .mine-tile.mine, .cell.mine, .mine-tile.boom {
+      background: rgba(229,57,85,0.28) !important;
+      border-color: #e53955 !important;
+    }
+    .mines-controls {
+      position: relative !important;
+      z-index: 2 !important;
+      margin-top: 8px !important;
+    }
+
+    /* Upgrade wheel */
+    .upgrade-wheel, #upgradeWheel {
+      border-radius: 50% !important;
+      transition: transform 1.65s cubic-bezier(0.18, 0.89, 0.32, 1) !important;
+    }
+
+    /* Cases */
+    .case-roulette, .cases-track, .roulette-track {
+      transition: transform 2.6s cubic-bezier(0.12, 0.75, 0.12, 1) !important;
+    }
+
+    /* Arena */
+    .arena-stage, #arenaCanvas, #arenaStage {
+      border-radius: 16px !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      background: #0d0d13 !important;
+    }
+
+    /* Inputs */
+    input[type="number"], .bet-input {
+      width: 100% !important;
+      background: #0d0d13 !important;
+      color: #f5f5f7 !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      border-radius: 12px !important;
+      padding: 12px 14px !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      margin-bottom: 10px !important;
+    }
+
 </style>
 </head>
 <body>
