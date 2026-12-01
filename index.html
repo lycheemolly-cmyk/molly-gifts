@@ -3170,6 +3170,254 @@
       display: block !important;
     }
 
+
+    /* === LYCHEE GAME final polish v3 === */
+    html, body {
+      background-color: #070709 !important;
+      background-image:
+        radial-gradient(1.5px 1.5px at 8% 12%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 22% 38%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 41% 18%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1px 1px at 58% 62%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 73% 28%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 86% 72%, rgba(255,255,255,0.32), transparent),
+        radial-gradient(1.5px 1.5px at 15% 78%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 33% 55%, rgba(255,255,255,0.28), transparent),
+        radial-gradient(1.5px 1.5px at 67% 88%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 92% 15%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 48% 42%, rgba(255,255,255,0.22), transparent),
+        radial-gradient(1.5px 1.5px at 5% 48%, rgba(255,255,255,0.28), transparent),
+        radial-gradient(ellipse 95% 55% at 50% -10%, rgba(228,0,124,0.30) 0%, transparent 58%),
+        radial-gradient(ellipse 70% 45% at 100% 18%, rgba(255,30,138,0.14) 0%, transparent 52%),
+        radial-gradient(ellipse 60% 40% at 0% 88%, rgba(228,0,124,0.12) 0%, transparent 48%),
+        linear-gradient(180deg, #0c0a12 0%, #070709 52%, #050508 100%) !important;
+      background-attachment: fixed !important;
+    }
+    .app, #mainApp, .view, .topbar, .section-head { background: transparent !important; }
+
+    /* Mode cards: readable labels near tabbar */
+    .mode-card.illustrated {
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    .mode-card.illustrated::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 0; right: 0; bottom: 0;
+      height: 48% !important;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 55%, transparent 100%) !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+    }
+    .mode-card .mode-body, .mode-card .mode-name, .mode-card .mode-chip {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    .mode-card .mode-name {
+      font-weight: 800 !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9) !important;
+    }
+
+    /* Hero label readable */
+    .hero-card .hero-title, .hero-card .mode-name {
+      text-shadow: 0 2px 14px rgba(0,0,0,0.9) !important;
+    }
+
+    /* Unified buttons */
+    .action-btn, .back-btn, .chip-btn, .amount-btn, .dev-quick-btn {
+      border-radius: 14px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.01em !important;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease !important;
+    }
+    .action-btn:active, .back-btn:active, .amount-btn:active {
+      transform: scale(0.97) !important;
+    }
+    .amount-btn, .dev-quick-btn, [data-dev-amount] {
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      color: #fff !important;
+    }
+    .amount-btn.active, .dev-quick-btn.active, [data-dev-amount].active {
+      background: rgba(228,0,124,0.22) !important;
+      border-color: rgba(255,42,133,0.55) !important;
+      color: #ffb3d4 !important;
+    }
+
+    /* Profile balance row alignment */
+    .balance-actions, .profile-balance-actions {
+      display: flex !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+    }
+    .balance-actions > button, .profile-balance-actions > button {
+      flex: 1 !important;
+      min-height: 44px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    /* History toggle */
+    .history-toggle, .seg-control {
+      display: flex !important;
+      background: rgba(255,255,255,0.06) !important;
+      border-radius: 12px !important;
+      padding: 3px !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    .history-toggle button, .seg-control button {
+      flex: 1 !important;
+      border: none !important;
+      background: transparent !important;
+      color: rgba(255,255,255,0.55) !important;
+      border-radius: 10px !important;
+      padding: 8px 10px !important;
+      font-weight: 700 !important;
+      font-size: 12px !important;
+    }
+    .history-toggle button.active, .seg-control button.active {
+      background: rgba(228,0,124,0.22) !important;
+      color: #fff !important;
+    }
+
+    /* Top rows */
+    .rank-row, .top-row, .list-item.rank {
+      border-radius: 14px !important;
+      padding: 12px 14px !important;
+      margin-bottom: 8px !important;
+      background: rgba(16,14,22,0.55) !important;
+      border: 1px solid rgba(255,255,255,0.07) !important;
+      backdrop-filter: blur(12px) !important;
+    }
+
+    /* Tasks cards */
+    .task-card, .task-row {
+      border-radius: 16px !important;
+      background: rgba(16,14,22,0.55) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      backdrop-filter: blur(12px) !important;
+    }
+
+    /* Tabbar */
+    .tabbar {
+      background: rgba(8,6,14,0.82) !important;
+      backdrop-filter: blur(18px) saturate(1.15) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.15) !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .tabbar .tab {
+      background: transparent !important;
+      border: none !important;
+      min-height: 48px !important;
+    }
+    .tabbar .tab.active {
+      background: rgba(228,0,124,0.18) !important;
+      color: #ff85ba !important;
+      border-radius: 12px !important;
+    }
+
+    /* Crash stage */
+    .crash-stage {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(228,0,124,0.12), transparent 60%),
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.25), transparent),
+        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.2), transparent),
+        linear-gradient(180deg, #0c0a14 0%, #08080e 100%) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 18px !important;
+    }
+    .crash-mult, #crashMult {
+      font-weight: 900 !important;
+      letter-spacing: -0.03em !important;
+      text-shadow: 0 0 24px rgba(228,0,124,0.35) !important;
+    }
+    .bet-panel, .crash-controls {
+      background: rgba(14,12,20,0.72) !important;
+      backdrop-filter: blur(12px) !important;
+      border-radius: 16px !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+    }
+
+    /* Mines grid */
+    .mines-grid {
+      display: grid !important;
+      gap: 6px !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    .mine-tile {
+      aspect-ratio: 1 !important;
+      border-radius: 10px !important;
+      display: grid !important;
+      place-items: center !important;
+    }
+    .mines-panel, .mines-controls {
+      position: relative !important;
+      z-index: 2 !important;
+      background: rgba(14,12,20,0.75) !important;
+      backdrop-filter: blur(12px) !important;
+      border-radius: 16px !important;
+    }
+
+    /* Cases */
+    .case-roulette, .cases-track {
+      transition: transform 2.8s cubic-bezier(0.12, 0.75, 0.12, 1) !important;
+    }
+    .case-open-btns button, .open-case-btn {
+      border-radius: 12px !important;
+      min-height: 40px !important;
+    }
+
+    /* Arena */
+    .arena-stage, #arenaStage {
+      border-radius: 18px !important;
+      border: 1px solid rgba(255,255,255,0.1) !important;
+      background: rgba(10,8,16,0.85) !important;
+    }
+    .arena-player-list .list-item {
+      border-radius: 12px !important;
+      background: rgba(16,14,22,0.55) !important;
+    }
+
+    /* Upgrade */
+    .upgrade-wheel, .upgrade-pointer {
+      transition: transform 3.2s cubic-bezier(0.12, 0.8, 0.1, 1) !important;
+    }
+    .upgrade-controls {
+      background: rgba(14,12,20,0.75) !important;
+      backdrop-filter: blur(12px) !important;
+      border-radius: 16px !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    /* Glass generic */
+    .vip-summary-card, .profile-block, .list-card, .settings-card,
+    .dev-panel, .log-box, .history-strip, .players-box {
+      background: rgba(16,14,22,0.55) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      border-radius: 16px !important;
+    }
+
+    /* Icons clean */
+    .tabbar .tab img, .icon-btn, .chip {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Splash no gray skeleton flash */
+    .splash-screen {
+      background-color: #000 !important;
+    }
+    body:not(.app-ready) .app {
+      visibility: hidden;
+    }
+
 </style>
 </head>
 <body>
@@ -6875,6 +7123,14 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
     resizeCanvas();
     resizeArenaCanvas();
     runSplashSequence();
+    // Dev amount chip active state
+    document.querySelectorAll("[data-dev-amount]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.querySelectorAll("[data-dev-amount]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+
     /* splash-failsafe */
     setTimeout(function(){ var s=document.getElementById("splashScreen"); var a=document.getElementById("mainApp"); if(s&&!s.classList.contains("hide")){s.classList.add("hide");s.style.display="none";} if(a)a.classList.add("ready"); }, 6500);
     requestAnimationFrame(tick);
