@@ -3430,6 +3430,124 @@
       visibility: visible !important;
     }
 
+
+    /* === LYCHEE polish v4: buttons, rows, profile === */
+    .preset-row, .bet-presets, .mines-count-row, .crash-presets {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 8px !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      padding-bottom: 2px !important;
+      margin-bottom: 8px !important;
+    }
+    .preset-row::-webkit-scrollbar,
+    .bet-presets::-webkit-scrollbar,
+    .mines-count-row::-webkit-scrollbar { display: none !important; }
+
+    .preset-btn, button.preset-btn, [data-bet], [data-mines], [data-dev-set] {
+      flex: 0 0 auto !important;
+      min-width: 64px !important;
+      height: 40px !important;
+      padding: 0 12px !important;
+      border-radius: 12px !important;
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      color: #f5f5f7 !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      white-space: nowrap !important;
+    }
+    .preset-btn.active, button.preset-btn.active, [data-bet].active, [data-mines].active, [data-dev-set].active {
+      background: rgba(228,0,124,0.22) !important;
+      border-color: rgba(255,42,133,0.55) !important;
+      color: #ffb3d4 !important;
+    }
+
+    /* Profile balance actions */
+    #openWithdrawModalBtn, .withdraw-btn, #profileTopUpBtn, .topup-btn {
+      min-height: 44px !important;
+      border-radius: 14px !important;
+      padding: 0 14px !important;
+      font-weight: 700 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .profile-balance-row, .balance-actions-row {
+      display: flex !important;
+      gap: 8px !important;
+      align-items: stretch !important;
+    }
+    .profile-balance-row > button, .balance-actions-row > button {
+      flex: 1 1 0 !important;
+    }
+
+    /* Creator logs as cards */
+    #creatorLog, .creator-log, .log-box, #opsLog, .ops-list {
+      font-family: inherit !important;
+      background: rgba(16,14,22,0.55) !important;
+      border-radius: 14px !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      padding: 10px 12px !important;
+    }
+    .log-box div, .ops-list div, #creatorLog div {
+      font-family: inherit !important;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      padding: 8px 10px !important;
+      margin-bottom: 6px !important;
+      border-radius: 10px !important;
+      background: rgba(255,255,255,0.04) !important;
+      border: 1px solid rgba(255,255,255,0.06) !important;
+      color: rgba(255,255,255,0.85) !important;
+      word-break: break-word !important;
+    }
+
+    /* History pagination */
+    .pager, .history-pager {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      margin-top: 10px !important;
+    }
+    .pager button, .history-pager button {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 10px !important;
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+      color: #fff !important;
+    }
+
+    /* Arena badge readable */
+    .arena-badge, .arena-bet-badge, .chip-balance {
+      max-width: none !important;
+      overflow: visible !important;
+      text-overflow: unset !important;
+      white-space: nowrap !important;
+      font-size: 13px !important;
+      padding: 6px 10px !important;
+      border-radius: 999px !important;
+    }
+
+    /* Mode label gradient keep */
+    .mode-card.illustrated::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 0; right: 0; bottom: 0;
+      height: 46% !important;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent) !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+    }
+    .mode-card .mode-body, .mode-card .mode-name {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
 </style>
 </head>
 <body>
@@ -7136,6 +7254,29 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
     resizeCanvas();
     resizeArenaCanvas();
     runSplashSequence();
+
+    // Unified preset active states
+    document.querySelectorAll("[data-bet]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var row = btn.parentElement;
+        if (row) row.querySelectorAll("[data-bet]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+    document.querySelectorAll("[data-mines]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var row = btn.parentElement;
+        if (row) row.querySelectorAll("[data-mines]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+    document.querySelectorAll("[data-dev-set]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.querySelectorAll("[data-dev-set]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+      });
+    });
+
     // Dev amount chip active state
     document.querySelectorAll("[data-dev-amount]").forEach(function(btn){
       btn.addEventListener("click", function(){
