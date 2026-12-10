@@ -646,13 +646,19 @@
       isolation: isolate;
     }
 
-    .mode-card.illustrated::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.05) 20%, rgba(8,8,14,0.82) 100%);
-      z-index: 0;
-      pointer-events: none;
+    .mode-card.illustrated::after{
+      content: "" !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      height: 42% !important;
+      inset: auto 0 0 0 !important;
+      background: linear-gradient(to top, rgba(7,7,11,0.72) 0%, rgba(7,7,11,0.28) 55%, transparent 100%) !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+      border-radius: 0 0 20px 20px !important;
     }
 
     .mode-card.illustrated .mode-top,
@@ -3200,14 +3206,19 @@
       position: relative !important;
       overflow: hidden !important;
     }
-    .mode-card.illustrated::after {
+    .mode-card.illustrated::after{
       content: "" !important;
       position: absolute !important;
-      left: 0; right: 0; bottom: 0;
-      height: 48% !important;
-      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 55%, transparent 100%) !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      height: 42% !important;
+      inset: auto 0 0 0 !important;
+      background: linear-gradient(to top, rgba(7,7,11,0.72) 0%, rgba(7,7,11,0.28) 55%, transparent 100%) !important;
       pointer-events: none !important;
       z-index: 1 !important;
+      border-radius: 0 0 20px 20px !important;
     }
     .mode-card .mode-body, .mode-card .mode-name, .mode-card .mode-chip {
       position: relative !important;
@@ -3534,14 +3545,19 @@
     }
 
     /* Mode label gradient keep */
-    .mode-card.illustrated::after {
+    .mode-card.illustrated::after{
       content: "" !important;
       position: absolute !important;
-      left: 0; right: 0; bottom: 0;
-      height: 46% !important;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent) !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      height: 42% !important;
+      inset: auto 0 0 0 !important;
+      background: linear-gradient(to top, rgba(7,7,11,0.72) 0%, rgba(7,7,11,0.28) 55%, transparent 100%) !important;
       pointer-events: none !important;
       z-index: 1 !important;
+      border-radius: 0 0 20px 20px !important;
     }
     .mode-card .mode-body, .mode-card .mode-name {
       position: relative !important;
@@ -3568,7 +3584,7 @@
         radial-gradient(1.4px 1.4px at 92% 30%, rgba(255,160,210,0.75), transparent);
       opacity: 0.7;
     }
-    .app, .splash-screen, .tabbar {
+    .app, .splash-screen {
       position: relative;
       z-index: 1;
     }
@@ -3589,6 +3605,74 @@
     }
     .mode-card .mode-name, .hero-card .mode-label, .mode-label {
       text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    }
+
+  
+    /* === LYCHEE FIX: tabbar always pinned === */
+    .tabbar {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      z-index: 50 !important;
+      border-radius: 22px 22px 0 0 !important;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+      background: rgba(12, 10, 18, 0.94) !important;
+      backdrop-filter: blur(18px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+      border: 1px solid rgba(255, 30, 138, 0.22) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.45) !important;
+    }
+    /* Prevent parent transform from breaking fixed tabbar in Telegram WebView */
+    .app {
+      transform: none !important;
+      filter: none !important;
+      perspective: none !important;
+    }
+    .app.ready {
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    html, body {
+      transform: none !important;
+      filter: none !important;
+    }
+    /* Soft card overlay — one final source of truth */
+    .mode-card.illustrated::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      top: auto !important;
+      height: 40% !important;
+      background: linear-gradient(to top, rgba(7,7,11,0.70) 0%, rgba(7,7,11,0.22) 60%, transparent 100%) !important;
+      pointer-events: none !important;
+      z-index: 1 !important;
+    }
+    .mode-card.illustrated {
+      background-color: #120a1c !important;
+    }
+    .hero-card {
+      /* keep readability but less muddy */
+    }
+
+  
+    /* Instant screen switches — no empty flash */
+    .view {
+      display: none !important;
+    }
+    .view.active {
+      display: flex !important;
+      flex-direction: column !important;
+      animation: none !important;
+      opacity: 1 !important;
+      transition: none !important;
     }
 
   </style>
@@ -4819,7 +4903,8 @@
 
     function addLog(text) {
       state.totalActions += 1;
-      state.logs.unshift(`[${formatTimeNow()}] ${text}`);
+      // store plain text + time separately for clean UI cards
+      state.logs.unshift({ t: formatTimeNow(), text: String(text || "") });
       state.logs = state.logs.slice(0, 25);
       saveState();
       renderLogs();
@@ -4844,7 +4929,25 @@
     }
 
     function renderLogs() {
-      activityLog.innerHTML = state.logs.map(l => `<div class="list-item"><span>${l}</span></div>`).join("");
+      if (!activityLog) return;
+      activityLog.innerHTML = state.logs.map(l => {
+        if (l && typeof l === "object") {
+          return `<div class="list-item" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
+            <span>${l.text || ""}</span>
+            <span class="section-meta" style="flex-shrink:0;white-space:nowrap;">${l.t || ""}</span>
+          </div>`;
+        }
+        // legacy string logs: strip leading [time]
+        const s = String(l || "");
+        const m = s.match(/^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s*(.*)$/);
+        if (m) {
+          return `<div class="list-item" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;">
+            <span>${m[2]}</span>
+            <span class="section-meta" style="flex-shrink:0;white-space:nowrap;">${m[1]}</span>
+          </div>`;
+        }
+        return `<div class="list-item"><span>${s}</span></div>`;
+      }).join("");
     }
 
     function renderCrashHistory() {
