@@ -5443,9 +5443,10 @@
     const histPageLabelEl = document.getElementById("histPageLabel");
 
     function renderProfileHistory() {
+      if (!histPageLabelEl || !profileHistoryRowsEl) return;
       const items = histTabMode === "deposits" ? state.depositHistory : state.betHistory;
       const pageSize = 4;
-      const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+      const totalPages = Math.max(1, Math.ceil((items || []).length / pageSize));
       if (histPage > totalPages) histPage = totalPages;
       if (histPage < 1) histPage = 1;
 
@@ -5559,48 +5560,55 @@
       } catch (e) {}
     }
 
-    document.getElementById("histTabDeposits").addEventListener("click", () => {
+    function _bindClick(id, fn) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", fn);
+    }
+    _bindClick("histTabDeposits", () => {
       histTabMode = "deposits";
       histPage = 1;
-      document.getElementById("histTabDeposits").classList.add("active");
-      document.getElementById("histTabGames").classList.remove("active");
-      renderProfileHistory();
+      const a = document.getElementById("histTabDeposits");
+      const b = document.getElementById("histTabGames");
+      if (a) a.classList.add("active");
+      if (b) b.classList.remove("active");
+      try { renderProfileHistory(); } catch (e) {}
     });
-
-    document.getElementById("histTabGames").addEventListener("click", () => {
+    _bindClick("histTabGames", () => {
       histTabMode = "games";
       histPage = 1;
-      document.getElementById("histTabGames").classList.add("active");
-      document.getElementById("histTabDeposits").classList.remove("active");
-      renderProfileHistory();
+      const a = document.getElementById("histTabGames");
+      const b = document.getElementById("histTabDeposits");
+      if (a) a.classList.add("active");
+      if (b) b.classList.remove("active");
+      try { renderProfileHistory(); } catch (e) {}
     });
-
-    document.getElementById("histPrevBtn").addEventListener("click", () => {
+    _bindClick("histPrevBtn", () => {
       histPage = Math.max(1, histPage - 1);
-      renderProfileHistory();
+      try { renderProfileHistory(); } catch (e) {}
     });
-
-    document.getElementById("histNextBtn").addEventListener("click", () => {
+    _bindClick("histNextBtn", () => {
       histPage += 1;
-      renderProfileHistory();
+      try { renderProfileHistory(); } catch (e) {}
+    });
+    _bindClick("accHistoryToggle", () => {
+      const c = document.getElementById("accHistoryCard");
+      if (c) c.classList.toggle("open");
+    });
+    _bindClick("accReferralToggle", () => {
+      const c = document.getElementById("accReferralCard");
+      if (c) c.classList.toggle("open");
+    });
+    _bindClick("accCreatorToggle", () => {
+      const c = document.getElementById("accCreatorCard");
+      if (c) c.classList.toggle("open");
     });
 
-    document.getElementById("accHistoryToggle").addEventListener("click", () => {
-      document.getElementById("accHistoryCard").classList.toggle("open");
-    });
-    document.getElementById("accReferralToggle").addEventListener("click", () => {
-      document.getElementById("accReferralCard").classList.toggle("open");
-    });
-    document.getElementById("accCreatorToggle").addEventListener("click", () => {
-      document.getElementById("accCreatorCard").classList.toggle("open");
-    });
-
-    document.getElementById("openVipClubBtn").addEventListener("click", () => {
+    (document.getElementById("openVipClubBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       selectedVipPreviewLevel = 1;
       switchView("vip");
     });
 
-    document.getElementById("vipTiersStrip").addEventListener("click", e => {
+    (document.getElementById("vipTiersStrip")||{addEventListener:function(){}}).addEventListener("click", e => {
       const btn = e.target.closest("[data-vip-lvl]");
       if (!btn) return;
       selectedVipPreviewLevel = Number(btn.dataset.vipLvl) || 1;
@@ -5608,7 +5616,7 @@
       haptic("light");
     });
 
-    document.getElementById("vipClaimRakebackBtn").addEventListener("click", () => {
+    (document.getElementById("vipClaimRakebackBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       if (state.rakebackAccrued < 1) return;
       const claimed = Math.floor(state.rakebackAccrued * 100) / 100;
       const addStars = Math.floor(claimed);
@@ -5628,7 +5636,7 @@
       return `https://t.me/share/url?url=${encodeURIComponent("https://t.me/devMikhail?start=" + refCode)}&text=${encodeURIComponent("Заходи в LYCHEE GAME — звёзды, кейсы и игры!")}`;
     }
 
-    document.getElementById("inviteFriendBtn").addEventListener("click", () => {
+    (document.getElementById("inviteFriendBtn")||{addEventListener:()=>{}}).addEventListener("click", () => {
       const url = getReferralLink();
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(url);
@@ -5641,7 +5649,7 @@
       haptic("light");
     });
 
-    document.getElementById("copyRefLinkBtn").addEventListener("click", async () => {
+    (document.getElementById("copyRefLinkBtn")||{addEventListener:()=>{}}).addEventListener("click", async () => {
       const linkText = tgUser && tgUser.id ? `https://t.me/devMikhail?start=ref_${tgUser.id}` : "https://t.me/devMikhail?start=ref_molly";
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5691,13 +5699,13 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       saveState();
     }
 
-    document.getElementById("openSettingsModalBtn").addEventListener("click", () => {
+    (document.getElementById("openSettingsModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       applySettingsState();
       settingsModal.classList.add("open");
       haptic("light");
     });
 
-    document.getElementById("closeSettingsModalBtn").addEventListener("click", () => {
+    (document.getElementById("closeSettingsModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       settingsModal.classList.remove("open");
     });
 
@@ -5727,12 +5735,12 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
 
     // My Gifts Modal
     const myGiftsModal = document.getElementById("myGiftsModal");
-    document.getElementById("openMyGiftsModalBtn").addEventListener("click", () => {
+    (document.getElementById("openMyGiftsModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       renderMyGiftsModal();
       myGiftsModal.classList.add("open");
       haptic("light");
     });
-    document.getElementById("closeMyGiftsModalBtn").addEventListener("click", () => {
+    (document.getElementById("closeMyGiftsModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       myGiftsModal.classList.remove("open");
     });
     myGiftsModal.addEventListener("click", e => {
@@ -5915,7 +5923,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
     });
 
     const withdrawDemoModal = document.getElementById("withdrawDemoModal");
-    document.getElementById("openWithdrawModalBtn").addEventListener("click", () => {
+    (document.getElementById("openWithdrawModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       if (!isDevAccount) {
         // Show development notice for regular users
         withdrawDemoModal.classList.add("open");
@@ -5926,7 +5934,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       withdrawDemoModal.classList.add("open");
       haptic("light");
     });
-    document.getElementById("closeWithdrawModalBtn").addEventListener("click", () => {
+    (document.getElementById("closeWithdrawModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       withdrawDemoModal.classList.remove("open");
     });
     withdrawDemoModal.addEventListener("click", e => {
@@ -5934,11 +5942,11 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
     });
 
     const addGiftDemoModal = document.getElementById("addGiftDemoModal");
-    document.getElementById("openAddGiftModalBtn").addEventListener("click", () => {
+    (document.getElementById("openAddGiftModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       addGiftDemoModal.classList.add("open");
       haptic("light");
     });
-    document.getElementById("closeAddGiftModalBtn").addEventListener("click", () => {
+    (document.getElementById("closeAddGiftModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       addGiftDemoModal.classList.remove("open");
     });
     addGiftDemoModal.addEventListener("click", e => {
@@ -6068,14 +6076,14 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       topupModal.classList.remove("open");
     });
 
-    document.getElementById("openTopupBtn").addEventListener("click", openTopupModal);
-    document.getElementById("profileTopupBtn").addEventListener("click", openTopupModal);
-    document.getElementById("closeTopupBtn").addEventListener("click", () => topupModal.classList.remove("open"));
+    (document.getElementById("openTopupBtn")||{addEventListener:function(){}}).addEventListener("click", openTopupModal);
+    (document.getElementById("profileTopupBtn")||{addEventListener:function(){}}).addEventListener("click", openTopupModal);
+    (document.getElementById("closeTopupBtn")||{addEventListener:function(){}}).addEventListener("click", () => topupModal.classList.remove("open"));
     topupModal.addEventListener("click", e => {
       if (e.target === topupModal) topupModal.classList.remove("open");
     });
 
-    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    (document.getElementById("resetDemoBtn")||{addEventListener:()=>{}}).addEventListener("click", () => {
       const keepSettings = { ...state.settings };
       const keepLive = Boolean(state.liveMode);
       state = createFreshState();
@@ -6423,7 +6431,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       }
     }
 
-    document.getElementById("openFreeCaseBtn").addEventListener("click", () => {
+    (document.getElementById("openFreeCaseBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       currentCaseMode = "free";
       caseDropBanner.textContent = "Бонус звёзд начисляется сразу на баланс";
       renderCasesUI();
@@ -7116,7 +7124,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       haptic("light");
     });
 
-    document.getElementById("closeArenaModalBtn").addEventListener("click", () => {
+    (document.getElementById("closeArenaModalBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       arenaBetModal.classList.remove("open");
     });
 
@@ -7126,7 +7134,7 @@ const _hubModesTitle = document.getElementById("hubModesTitle"); if (_hubModesTi
       });
     });
 
-    document.getElementById("confirmArenaBetBtn").addEventListener("click", () => {
+    (document.getElementById("confirmArenaBetBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       placeArenaBet(arenaModalBetInput.value);
       arenaBetModal.classList.remove("open");
     });
